@@ -196,6 +196,7 @@
   .js .venue-frame { clip-path: inset(8vh 10vw 8vh 10vw round 40px); }
   .venue-img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; object-position: 55% 50%; will-change: transform; }
   .venue-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,48,.35) 0%, rgba(11,26,48,0) 30%, rgba(11,26,48,.55) 66%, rgba(11,26,48,.92) 100%); }
+  .venue-credit { position: absolute; right: var(--pad); bottom: 22px; font-size: 12px; line-height: 16px; color: rgba(255,240,202,.45); letter-spacing: .01em; pointer-events: none; }
   .venue-content { position: absolute; left: var(--pad); right: var(--pad); bottom: 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
   .js .venue-content { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
   .js .venue-content.in { opacity: 1; transform: none; }
@@ -393,8 +394,9 @@
   <section class="venue" id="venue">
     <div class="venue-sticky">
       <div class="venue-frame" id="venueFrame">
-        <img class="venue-img" id="venueImg" src="img/konoba-beach.jpg" alt="Konoba Estravaganca behind olive trees on a pebble beach in Duba bay">
+        <img class="venue-img" id="venueImg" src="img/konoba-2880.jpg" srcset="img/konoba-1920.jpg 1920w, img/konoba-2880.jpg 2880w, img/konoba-3840.jpg 3840w" sizes="max(100vw, 201vh)" alt="Konoba Estravaganca behind olive trees on a pebble beach in Duba bay">
         <div class="venue-shade"></div>
+        <span class="venue-credit">Photo: Estravaganca Restaurant</span>
         <div class="venue-content" id="venueContent">
           <div class="venue-words">
             <h2 class="venue-title">The plan?</h2>
