@@ -165,17 +165,20 @@
   .js .w { opacity: .2; }
 
   /* ---------- How we met: story left, photo right (casamomo's "Hi, I'm Moritz" layout) ---------- */
-  .story { display: flex; gap: 40px; align-items: flex-end; padding: 200px var(--pad) 160px; scroll-margin-top: 40px; }
+  .story { display: flex; gap: 40px; align-items: flex-start; padding: 200px var(--pad) 160px; scroll-margin-top: 40px; }
+  .chapter { display: flex; flex-direction: column; align-items: inherit; gap: 24px; }
+  .story-words { gap: 120px !important; }
+  .story-end { margin-top: -20px; }
   /* Text sits right-aligned, against the photo */
   .story-words { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 28px; padding-bottom: 8px; }
   .story-words .mask { display: block; }
-  .story-title { font-weight: 400; font-size: clamp(48px, 6.1vw, 88px); line-height: 1.02; letter-spacing: -.04em; }
+  .story-title { font-weight: 400; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.02; letter-spacing: -.04em; }
   .js .story-title[data-fade] { opacity: 1; transform: none; }
   .js .story-title.in .mask .ln { transform: none; filter: none; opacity: 1; }
   .story-text { font-size: 22px; line-height: 31px; letter-spacing: -.01em; max-width: 520px; color: rgba(255, 240, 202, .86); }
   .story-text + .story-text { margin-top: -12px; }
   /* Collage of three photos (Paper "Story - 4"): each card rises in turn, corners soften, slight parallax */
-  .story-photo { position: relative; flex: none; width: min(calc(50% - 20px), 82vh * .897); aspect-ratio: 700 / 780; }
+  .story-photo { position: sticky; top: max(96px, calc(50vh - min(calc(50vw - 68px), 72vh * .897) / .897 / 2)); flex: none; width: min(calc(50% - 20px), 72vh * .897); aspect-ratio: 700 / 780; }
   .story-photo .card {
     position: absolute; overflow: hidden; border-radius: 22px; background: rgba(255,240,202,.04);
     transform-origin: 50% 100%; will-change: transform, border-radius, opacity;
@@ -184,6 +187,29 @@
   .card.beach { left: 0; top: 9%; width: 51.4%; height: 61.5%; }
   .card.cake  { left: 54.3%; top: 0; width: 45.7%; height: 41%; }
   .card.wine  { left: 47.1%; top: 43.6%; width: 47.1%; height: 56.4%; z-index: 1; }
+
+
+  /* ---------- The plan: venue full screen ---------- */
+  .venue { position: relative; height: 210vh; scroll-margin-top: -40vh; }
+  .venue-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .venue-frame { position: absolute; inset: 0; overflow: hidden; will-change: clip-path; }
+  .js .venue-frame { clip-path: inset(8vh 10vw 8vh 10vw round 40px); }
+  .venue-img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; object-position: 55% 50%; will-change: transform; }
+  .venue-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,48,.35) 0%, rgba(11,26,48,0) 30%, rgba(11,26,48,.55) 66%, rgba(11,26,48,.92) 100%); }
+  .venue-content { position: absolute; left: var(--pad); right: var(--pad); bottom: 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  .js .venue-content { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .js .venue-content.in { opacity: 1; transform: none; }
+  .venue-words { max-width: 640px; display: flex; flex-direction: column; gap: 16px; }
+  .venue-title { font-weight: 400; font-size: clamp(48px, 6.1vw, 88px); line-height: 1.02; letter-spacing: -.04em; margin-bottom: 6px; }
+  .venue-words p { font-size: 20px; line-height: 29px; }
+  .venue-map { align-self: flex-start; margin-top: 10px; }
+  .venue-card { width: 360px; flex: none; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 16px; background: rgba(11,26,48,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .venue-card .pill { background: rgba(255,240,202,.1); }
+  .venue-name { font-size: 28px; line-height: 34px; letter-spacing: -.02em; }
+  .venue-card p { font-size: 16px; line-height: 24px; color: rgba(255,240,202,.75); }
+  .venue-card .btn { align-self: flex-start; margin-top: 8px; }
+  .closing { padding: 180px var(--pad) 180px; text-align: center; }
+  .closing-title { font-size: clamp(52px, 7.8vw, 112px); line-height: 1; letter-spacing: -.045em; }
 
   /* ---------- Fade up on enter ---------- */
   .js [data-fade] { opacity: 0; transform: translateY(10px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
@@ -274,7 +300,17 @@
     .field label { width: auto; }
     .field input { width: 100%; }
     .story { flex-direction: column; align-items: stretch; gap: 40px; padding: 120px var(--pad) 100px; }
-    .story-photo { width: 100%; }
+    .venue { height: auto; }
+    .venue-sticky { position: relative; height: auto; }
+    .venue-frame { position: relative; clip-path: none !important; min-height: 100svh; display: flex; align-items: flex-end; }
+    .venue-img { top: 0; height: 100%; }
+    .venue-content { position: relative; left: auto; right: auto; bottom: auto; flex-direction: column; align-items: stretch; padding: 50vh var(--pad) 40px; }
+    .venue-card { width: auto; }
+    .venue-shade { background: linear-gradient(180deg, rgba(11,26,48,.2) 0%, rgba(11,26,48,.55) 38%, rgba(11,26,48,.88) 60%, rgba(11,26,48,.95) 100%); }
+    .venue-words p { font-size: 18px; line-height: 26px; }
+    .closing { padding: 120px var(--pad); }
+    .story-photo { width: 100%; position: relative; top: auto; }
+    .story-words { gap: 72px !important; }
     .story-words { align-items: flex-start; text-align: left; }
     .story-text { font-size: 19px; line-height: 27px; }
     .foot-links nav { display: none; }
@@ -292,8 +328,8 @@
   <div class="nav-right late d1">
     <nav class="nav-links">
       <a href="#invitation">The invitation</a>
-      <a href="#dinner">Dinner</a>
-      <a href="#stay">Stay</a>
+      <a href="#story">Our story</a>
+      <a href="#venue">The plan</a>
     </nav>
     <a class="btn btn-cream" href="#reply">Reply ↗</a>
   </div>
@@ -331,12 +367,20 @@
   <!-- 3. How we met: a short story on the left, our photo on the right -->
   <section class="story" id="story">
     <div class="story-words">
-      <h2 class="story-title" data-fade>
-        <span class="mask"><span class="ln">We took</span></span>
-        <span class="mask"><span class="ln" style="--d:.1s">the long way.</span></span>
-      </h2>
-      <p class="story-text">We’ve crossed borders, chased sunsets and collected more stories than we can count. Somewhere along the way, we found what matters most: each other.</p>
-      <p class="story-text">Croatia keeps calling us back, and this time we’re bringing everyone.</p>
+      <div class="chapter">
+        <h2 class="story-title" data-fade>
+          <span class="mask"><span class="ln">It all started</span></span>
+          <span class="mask"><span class="ln" style="--d:.1s">14 years ago,</span></span>
+        </h2>
+        <p class="story-text">with our first holiday together in Croatia. Not long after, Jarek whisked me away from my family and friends and introduced me to his world in Denmark. And somehow, one adventure led to another. Fourteen years, countless journeys and a whole lot of life together, here we are.</p>
+        <p class="story-text">Coming back to Croatia felt only right. We wanted to return to where it all began and make this place part of our story once again. This time, with a little more commitment. Although, to be fair, Julian might have already made that point for us.</p>
+      </div>
+      <div class="chapter">
+        <h2 class="story-title" data-fade>
+          <span class="mask"><span class="ln">Over the years,</span></span>
+        </h2>
+        <p class="story-text">we’ve built a life together, crossed a few borders, collected plenty of stories and, somewhere along the way, become a family. Fourteen years is quite a journey, but we’ve never run out of reasons to choose each other. And what better place to say “I do” all over again than a beautiful Croatian beach?</p>
+      </div>
     </div>
     <div class="story-photo" id="storyPhoto">
       <div class="card beach" data-i="0"><img src="img/us-2.jpg" alt="Ewa and Jarek walking hand in hand on a beach at sunset" style="object-position: 50% 60%"></div>
@@ -345,33 +389,24 @@
     </div>
   </section>
 
-  <!-- 4. Dinner & stay -->
-  <section class="details" id="dinner">
-    <div class="sec-head">
-      <div class="pills" data-fade><span class="pill">2</span><span class="pill">Places to know</span></div>
-      <h2 class="h2" data-fade style="--d:.1s">Dinner &amp; stay</h2>
-    </div>
-    <div class="grid">
-      <article class="card" data-fade>
-        <div class="ph tall"><img src="img/konoba-beach.jpg" alt="Konoba Estravaganca behind olive trees on a pebble beach, under the hill" loading="lazy" data-parallax style="object-position: 62% 50%"></div>
-        <div class="name-row">
-          <div class="card-title">Konoba Estravaganca</div>
-          <div class="pills"><span class="pill">Duba bay</span><span class="pill">Wedding &amp; dinner</span></div>
+  <!-- 4. The plan: the restaurant reveals full screen (casamomo's rounded card widening to the edges) -->
+  <section class="venue" id="venue">
+    <div class="venue-sticky">
+      <div class="venue-frame" id="venueFrame">
+        <img class="venue-img" id="venueImg" src="img/konoba-beach.jpg" alt="Konoba Estravaganca behind olive trees on a pebble beach in Duba bay">
+        <div class="venue-shade"></div>
+        <div class="venue-content" id="venueContent">
+          <div class="venue-words">
+            <h2 class="venue-title">The plan?</h2>
+            <p>Good food, beautiful views, great music and, most importantly, all of you. We want a day that feels like us: relaxed, genuine, full of laughter, long conversations, good company and absolutely no unnecessary fuss.</p>
+            <p>It all happens at Konoba Estravaganca, an old fishing house right on the beach, where we’ll eat, drink, dance and celebrate together. And hopefully, keep the party going all night long. See you in Croatia!</p>
+            <a class="btn btn-cream venue-map" href="https://www.google.com/maps/search/?api=1&amp;query=Konoba+Estravaganca+Pelje%C5%A1ac" target="_blank" rel="noopener">See on the map ↗</a>
+          </div>
         </div>
-        <p>An old fishing house among the pines, right on the beach in Duba bay. We say yes at [time], then sit down to fish from the open grill and mussels from Ston. [Transfers from Viganj]</p>
-        <a class="btn btn-ghost" href="#" onclick="return false">Directions ↗</a>
-      </article>
-      <article class="card" id="stay" data-fade style="--d:.12s">
-        <div class="ph wide"><img src="img/eol.jpg" alt="Eol Apartments, white houses on the water in Viganj" loading="lazy" data-parallax style="object-position: 72% 60%"></div>
-        <div class="name-row">
-          <div class="card-title">Eol Apartments</div>
-          <div class="pills"><span class="pill">Viganj</span><span class="pill">Where to stay</span></div>
-        </div>
-        <p>Our pick for the weekend. In Viganj, a short walk from the water and [X] minutes from Duba bay. Rooms are limited, so book early.</p>
-        <a class="btn btn-cream" href="#" onclick="return false">Book at Eol ↗</a>
-      </article>
+      </div>
     </div>
   </section>
+
 
   <!-- 5. RSVP -->
   <section class="rsvp" id="reply">
@@ -406,7 +441,7 @@
 <footer>
   <div class="foot-links">
     <span>Vidimo se na Pelješcu</span>
-    <nav><a href="#invitation">The invitation</a><a href="#dinner">Dinner</a><a href="#stay">Stay</a><a href="#reply">Reply</a></nav>
+    <nav><a href="#invitation">The invitation</a><a href="#story">Our story</a><a href="#venue">The plan</a><a href="#reply">Reply</a></nav>
     <span>See you on Pelješac</span>
   </div>
   <div class="wordmark"><span>Ewa &amp; Jarek</span></div>
@@ -577,9 +612,10 @@
   const invite = $('#invitation');
   const storyPhoto = $('#storyPhoto'), storyCards = [...document.querySelectorAll('#storyPhoto .card')], storyWords = $('.story-words');
   document.querySelectorAll('.story-text').forEach(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
-  const storyW = [...document.querySelectorAll('.story-text .w')];
+  const storyChapters = [...document.querySelectorAll('.story .chapter')].map(el => ({ el, w: [...el.querySelectorAll('.story-text .w')] }));
   const parallax = [...document.querySelectorAll('[data-parallax]')];
   const nav = $('.nav');
+  const venue = $('#venue'), venueFrame = $('#venueFrame'), venueImg = $('#venueImg'), venueContent = $('#venueContent');
   let lastLit = -1, ticking = false;
 
   const update = () => {
@@ -597,11 +633,13 @@
       words.forEach((el, i) => { el.style.opacity = .2 + .8 * clamp((head - i) / 3); });
     }
 
-    // Story: words light up as you read, like the invitation
-    const rw = storyWords.getBoundingClientRect();
-    const sp = clamp((vh * .9 - rw.top) / (rw.height * .9 + vh * .3));
-    const sh = sp * (storyW.length + 3);
-    storyW.forEach((el, i) => { el.style.opacity = .2 + .8 * clamp((sh - i) / 3); });
+    // Story: each chapter lights up word by word in reading order, one paragraph after the other
+    storyChapters.forEach(({ el, w }) => {
+      const r = el.getBoundingClientRect();
+      if (r.top > vh || r.bottom < 0) return;
+      const sh = clamp((vh * .8 - r.top) / (r.height + vh * .15)) * (w.length + 3);
+      w.forEach((x, i) => { x.style.opacity = .2 + .8 * clamp((sh - i) / 3); });
+    });
 
     // Our photo: rises as a smaller card with very round corners, then settles to full size
     // (casamomo's "scroll radius" card), with a slow drift inside
@@ -615,6 +653,19 @@
         const q = clamp((vh - rs.top) / (vh + rs.height));
         c.querySelector('img').style.transform = `translate3d(0, ${lerp(-3 - i, 3 + i, q)}%, 0)`;
       });
+    }
+
+    // The plan: rounded card widens to full screen while pinned, then the text and venue card fade in
+    const rv = venue.getBoundingClientRect();
+    if (rv.top < vh && rv.bottom > 0) {
+      const mobile = innerWidth <= 860;
+      const w = mobile ? 1 : inOut(clamp(-rv.top / (rv.height - vh)));
+      if (!mobile) {
+        const sx = lerp(innerWidth * .1, 0, w), sy = lerp(vh * .08, 0, w), rad = lerp(40, 0, w);
+        venueFrame.style.clipPath = `inset(${sy}px ${sx}px ${sy}px ${sx}px round ${rad}px)`;
+      }
+      venueImg.style.transform = `translate3d(0, ${lerp(-3, 3, clamp((vh - rv.top) / (rv.height + vh)))}%, 0)`;
+      venueContent.classList.toggle('in', mobile ? rv.top < vh * .6 : w > .7);
     }
 
     // Gentle parallax inside the photo cards
@@ -659,6 +710,7 @@
     if (reduced) {
       words.forEach(el => el.style.opacity = 1);
       storyCards.forEach(c => { c.style.transform = 'none'; c.style.opacity = 1; });
+      venueFrame.style.clipPath = 'none'; venueContent.classList.add('in');
       finishIntro();
     } else {
       runIntro();
