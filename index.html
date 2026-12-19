@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ewa &amp; Jarek · 4 September 2027 · Viganj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --navy: #0B1A30;
+    --cream: #FFF0CA;
+    --cream-72: rgba(255, 240, 202, 0.72);
+    --cream-60: rgba(255, 240, 202, 0.6);
+    --cream-40: rgba(255, 240, 202, 0.4);
+    --pill: rgba(255, 240, 202, 0.08);
+    --line: rgba(255, 240, 202, 0.16);
+    --glass: rgba(11, 26, 48, 0.6);
+    --ease: cubic-bezier(0.12, 0.23, 0.5, 1);
+    --pad: 48px;
+    --sans: "Inter Tight", system-ui, sans-serif;
+    --serif: "Marcellus", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--navy); scroll-behavior: smooth; }
+  body {
+    background: var(--navy); color: var(--cream);
+    font-family: var(--sans); font-size: 17px; line-height: 25px;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  body.lock { overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea { font: inherit; color: inherit; }
+  img { display: block; }
+
+  /* ---------- Small parts ---------- */
+  .pill {
+    display: inline-block; background: var(--pill); border-radius: 6px;
+    padding: 6px 10px; font-size: 13px; line-height: 16px; white-space: nowrap;
+  }
+  .pill.solid { background: var(--navy); }
+  .pill.glass { background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .pills { display: flex; gap: 4px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; border: 0; cursor: pointer; border-radius: 4px;
+    padding: 10px 16px; font-size: 15px; line-height: 18px;
+    transition: background-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+  }
+  .btn-cream { background: var(--cream); color: var(--navy); }
+  .btn-cream:hover { background: #fff7e1; }
+  .btn-ghost { background: var(--pill); color: var(--cream); }
+  .btn-ghost:hover { background: rgba(255, 240, 202, 0.16); }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 32px var(--pad) 0; pointer-events: none;
+  }
+  .nav > * { pointer-events: auto; }
+  .nav::before {
+    content: ""; position: absolute; inset: 0 0 -48px 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(11,26,48,.92) 0%, rgba(11,26,48,.7) 55%, rgba(11,26,48,0) 100%);
+    opacity: 0; transition: opacity .6s var(--ease);
+  }
+  .nav.scrolled::before { opacity: 1; }
+  .logo { font-family: var(--serif); font-size: 30px; line-height: 32px; letter-spacing: .02em; text-transform: uppercase; }
+  /* Like casamomo: the big names are the logo on the hero; the small one appears once you scroll */
+  .js .logo { opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .js .nav.scrolled .logo { opacity: 1; transform: none; pointer-events: auto; }
+  .nav-right { display: flex; gap: 6px; align-items: center; }
+  .nav-links {
+    display: flex; background: var(--glass); border-radius: 4px; padding: 8px 6px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .nav-links a { padding: 0 8px; font-size: 15px; line-height: 18px; opacity: .9; transition: opacity .3s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav .btn { padding: 8px 14px; }
+
+  /* Elements that wait for the intro to finish */
+  .js .late { opacity: 0; transform: translateY(10px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+  .js body.intro-nav .late { opacity: 1; transform: none; }
+  .late.d1 { transition-delay: .1s; }
+  .late.d2 { transition-delay: .2s; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+  .hero-media { position: absolute; inset: 0; will-change: clip-path; }
+  .js .hero-media { clip-path: inset(50% 50% 50% 50% round 18px); opacity: 0; }
+  .js body.intro-done .hero-media { clip-path: none; opacity: 1; }
+  .hero-poster {
+    position: absolute; inset: -4%;
+    background: url(img/hero.jpg) 50% 55% / cover no-repeat;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: scale(1.02) translate3d(0, 0, 0); }
+    to   { transform: scale(1.1) translate3d(-1.2%, -1%, 0); }
+  }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease); }
+  .hero-video.on { opacity: 1; }
+  /* Grade the video like casamomo: a navy tint everywhere, a soft darker band where the names sit,
+     and darker edges top and bottom for the menu and the date. */
+  .hero-poster, .hero-video { filter: saturate(.82) contrast(.96); }
+  .hero-shade {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 64% 36% at 50% 50%, rgba(11,26,48,.52) 0%, rgba(11,26,48,.24) 55%, rgba(11,26,48,0) 100%),
+      linear-gradient(180deg, rgba(11,26,48,.55) 0%, rgba(11,26,48,0) 24%, rgba(11,26,48,0) 64%, rgba(11,26,48,.6) 100%),
+      rgba(11,26,48,.26);
+  }
+  .name { text-shadow: 0 2px 18px rgba(11,26,48,.35), 0 0 60px rgba(11,26,48,.3); }
+  .hero-names {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 3;
+    display: flex; justify-content: center; gap: clamp(12px, 3.66vw, 53px); padding: 0 var(--pad);
+    font-weight: 400; font-size: inherit;
+  }
+  .name {
+    font-family: var(--serif); font-size: clamp(40px, 12.2vw, 176px); line-height: 1;
+    letter-spacing: -.01em; text-transform: uppercase; will-change: transform;
+  }
+  .name .ch { display: inline-block; will-change: transform, opacity, filter; }
+  .js body:not(.intro-done) .name .ch { opacity: 0; }
+  .hero-foot {
+    position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; z-index: 3;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  }
+  .hero-date { font-size: 22px; line-height: 27px; letter-spacing: -.01em; }
+  /* Lines slide up out of a mask and come into focus (casamomo's tagline) */
+  .mask { display: block; overflow: hidden; padding-bottom: 3px; margin-bottom: -3px; }
+  .mask .ln { display: block; }
+  .js .mask .ln {
+    transform: translateY(105%); filter: blur(6px); opacity: 0;
+    transition: transform .9s cubic-bezier(.22, 1, .36, 1), filter .9s cubic-bezier(.22, 1, .36, 1), opacity .5s linear;
+    transition-delay: var(--d, 0s);
+  }
+  .js body.intro-done .hero .mask .ln { transform: none; filter: none; opacity: 1; }
+
+  /* ---------- Invitation (scroll highlight) ---------- */
+  .invite { position: relative; height: 300vh; }
+  .invite-sticky {
+    position: sticky; top: 0; height: 100vh; height: 100svh;
+    display: flex; align-items: center; padding: 0 var(--pad);
+  }
+  /* 4 lines: sized by width and by screen height so the whole invitation fits on one screen */
+  /* Sized so the longest line ("August 4th. We're getting married. In Croatia.") always fits on one line */
+  .invite-text { width: 100%; font-size: clamp(30px, min(4.9vw, calc(5.4vw - 6px), 12vh), 96px); line-height: 1.042; letter-spacing: -.035em; }
+  .invite-text .l { white-space: nowrap; }
+  .invite-sticky { padding-top: 72px; }   /* keep clear of the menu */
+  .invite-text .l { display: block; }
+  .invite-text .rest { display: block; text-align: right; padding-left: 4.4vw; }
+  .js .w { opacity: .2; }
+
+  /* ---------- How we met: story left, photo right (casamomo's "Hi, I'm Moritz" layout) ---------- */
+  .story { display: flex; gap: 40px; align-items: flex-end; padding: 200px var(--pad) 160px; scroll-margin-top: 40px; }
+  /* Text sits right-aligned, against the photo */
+  .story-words { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 28px; padding-bottom: 8px; }
+  .story-words .mask { display: block; }
+  .story-title { font-weight: 400; font-size: clamp(48px, 6.1vw, 88px); line-height: 1.02; letter-spacing: -.04em; }
+  .js .story-title[data-fade] { opacity: 1; transform: none; }
+  .js .story-title.in .mask .ln { transform: none; filter: none; opacity: 1; }
+  .story-text { font-size: 22px; line-height: 31px; letter-spacing: -.01em; max-width: 520px; color: rgba(255, 240, 202, .86); }
+  .story-text + .story-text { margin-top: -12px; }
+  /* Collage of three photos (Paper "Story - 4"): each card rises in turn, corners soften, slight parallax */
+  .story-photo { position: relative; flex: none; width: min(calc(50% - 20px), 82vh * .897); aspect-ratio: 700 / 780; }
+  .story-photo .card {
+    position: absolute; overflow: hidden; border-radius: 22px; background: rgba(255,240,202,.04);
+    transform-origin: 50% 100%; will-change: transform, border-radius, opacity;
+  }
+  .story-photo .card img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; will-change: transform; }
+  .card.beach { left: 0; top: 9%; width: 51.4%; height: 61.5%; }
+  .card.cake  { left: 54.3%; top: 0; width: 45.7%; height: 41%; }
+  .card.wine  { left: 47.1%; top: 43.6%; width: 47.1%; height: 56.4%; z-index: 1; }
+
+  /* ---------- Fade up on enter ---------- */
+  .js [data-fade] { opacity: 0; transform: translateY(10px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+  .js [data-fade].in { opacity: 1; transform: none; }
+
+  /* ---------- Dinner & stay ---------- */
+  .details { padding: 220px var(--pad) 200px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
+  .sec-head .pills { padding-bottom: 12px; }
+  .h2 { font-weight: 400; font-size: clamp(44px, 5.56vw, 80px); line-height: 1.05; letter-spacing: -.035em; }
+  .grid { display: flex; gap: 12px; align-items: flex-start; }
+  .card { flex: 1 1 0; min-width: 0; scroll-margin-top: 120px; }
+  .ph { position: relative; overflow: hidden; background: rgba(255,240,202,.04); }
+  .ph.tall { aspect-ratio: 666 / 832; }
+  .ph.wide { aspect-ratio: 666 / 520; }
+  .ph img { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; object-fit: cover; will-change: transform; }
+  .name-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+  .card-title { font-size: 22px; line-height: 28px; letter-spacing: -.01em; }
+  .card p { margin-top: 24px; max-width: 470px; color: var(--cream-72); }
+  .card .btn { margin-top: 28px; }
+
+  /* ---------- RSVP ---------- */
+  .rsvp { padding: 60px var(--pad) 200px; scroll-margin-top: 40px; }
+  .rsvp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .h1 { font-weight: 400; font-size: clamp(60px, 10vw, 144px); line-height: .97; letter-spacing: -.045em; }
+  .rsvp-head .pills { padding-bottom: 20px; }
+  .reply { display: flex; gap: 40px; margin-top: 96px; }
+  .reply-intro { width: 440px; flex-shrink: 0; }
+  .reply-intro .who { font-size: 22px; line-height: 28px; letter-spacing: -.01em; }
+  .reply-intro p { margin-top: 14px; max-width: 340px; color: var(--cream-72); }
+  .form { flex: 1 1 0; min-width: 0; }
+  .guest { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .guest-name { font-size: 44px; line-height: 48px; letter-spacing: -.035em; }
+  .choice { display: flex; gap: 6px; }
+  .choice .btn { padding: 12px 18px; }
+  .choice .btn[aria-pressed="true"] { background: var(--cream); color: var(--navy); }
+  .field { display: flex; gap: 40px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--line); }
+  .field:last-of-type { border-bottom: 1px solid var(--line); }
+  .field label { width: 260px; flex-shrink: 0; }
+  .field input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; font-size: 17px; line-height: 25px; }
+  .field input::placeholder { color: var(--cream-40); }
+  .field:focus-within { border-top-color: rgba(255, 240, 202, .45); }
+  .actions { display: flex; align-items: center; gap: 24px; padding-top: 36px; flex-wrap: wrap; }
+  .actions .send { padding: 14px 22px; font-size: 17px; line-height: 20px; }
+  .hint { font-size: 15px; line-height: 22px; color: var(--cream-60); transition: color .3s; }
+  .hint.warn { color: var(--cream); }
+  .thanks { display: none; padding: 22px 0 0; border-top: 1px solid var(--line); }
+  .thanks .big { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.1; letter-spacing: -.03em; max-width: 760px; }
+  .thanks .btn { margin-top: 32px; }
+  .form.sent .form-body { display: none; }
+  .form.sent .thanks { display: block; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 40px var(--pad) 0; overflow: hidden; }
+  .foot-links { display: flex; justify-content: space-between; gap: 24px; font-size: 15px; line-height: 22px; }
+  .foot-links nav { display: flex; gap: 32px; }
+  .foot-links nav a { color: var(--cream-60); transition: color .3s; }
+  .foot-links nav a:hover { color: var(--cream); }
+  /* Sized by script to run exactly from the left margin to the right margin */
+  .wordmark {
+    font-family: var(--serif); font-size: 15.4vw; line-height: 1; white-space: nowrap;
+    text-transform: uppercase; letter-spacing: -.01em; margin-top: 56px; padding-bottom: 18px;
+  }
+  .wordmark span { display: inline-block; }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 860px) {
+    :root { --pad: 20px; }
+    .nav { padding-top: 20px; }
+    .logo { font-size: 20px; line-height: 22px; }
+    .nav-links { display: none; }
+    .hero-foot { bottom: 24px; }
+    .hero-date { font-size: 17px; line-height: 22px; }
+    .invite-text { font-size: 9.4vw; }
+    .invite-text .rest .l { display: inline; }
+    .invite-text .l { white-space: normal; }
+    .sec-head { flex-direction: column-reverse; align-items: flex-start; }
+    .details { padding: 140px var(--pad) 120px; }
+    .grid { flex-direction: column; gap: 64px; }
+    .card { width: 100%; }
+    .rsvp { padding-bottom: 120px; }
+    .rsvp-head { flex-direction: column; align-items: flex-start; }
+    .reply { flex-direction: column; margin-top: 48px; gap: 32px; }
+    .reply-intro { width: auto; }
+    .guest { flex-direction: column; align-items: flex-start; }
+    .guest-name { font-size: 34px; line-height: 38px; }
+    .field { flex-direction: column; gap: 8px; }
+    .field label { width: auto; }
+    .field input { width: 100%; }
+    .story { flex-direction: column; align-items: stretch; gap: 40px; padding: 120px var(--pad) 100px; }
+    .story-photo { width: 100%; }
+    .story-words { align-items: flex-start; text-align: left; }
+    .story-text { font-size: 19px; line-height: 27px; }
+    .foot-links nav { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-poster { animation: none; }
+  }
+</style>
+</head>
+<body class="lock">
+
+<header class="nav">
+  <a class="logo" href="#top">Ewa &amp; Jarek</a>
+  <div class="nav-right late d1">
+    <nav class="nav-links">
+      <a href="#invitation">The invitation</a>
+      <a href="#dinner">Dinner</a>
+      <a href="#stay">Stay</a>
+    </nav>
+    <a class="btn btn-cream" href="#reply">Reply ↗</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Hero: names part, the sea opens -->
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <div class="hero-poster"></div>
+      <!-- Drop the seaside clip at video/seaside.mp4 and it plays here. Until then the photo stands in. -->
+      <video class="hero-video" src="video/seaside.mp4" muted loop playsinline autoplay preload="auto"></video>
+      <div class="hero-shade"></div>
+    </div>
+    <h1 class="hero-names" aria-label="Ewa and Jarek">
+      <span class="name" id="nameL" aria-hidden="true">Ewa</span>
+      <span class="name" id="amp" aria-hidden="true"><span class="ch">&amp;</span></span>
+      <span class="name" id="nameR" aria-hidden="true">Jarek</span>
+    </h1>
+    <div class="hero-foot">
+      <div class="hero-date">
+        <span class="mask"><span class="ln" style="--d:.05s">4 September 2027</span></span>
+        <span class="mask"><span class="ln" style="--d:.15s">Viganj, Pelješac</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Invitation: lights up word by word -->
+  <section class="invite" id="invitation">
+    <div class="invite-sticky">
+      <p class="invite-text" id="inviteText" aria-live="off"></p>
+    </div>
+  </section>
+
+  <!-- 3. How we met: a short story on the left, our photo on the right -->
+  <section class="story" id="story">
+    <div class="story-words">
+      <h2 class="story-title" data-fade>
+        <span class="mask"><span class="ln">We took</span></span>
+        <span class="mask"><span class="ln" style="--d:.1s">the long way.</span></span>
+      </h2>
+      <p class="story-text">We’ve crossed borders, chased sunsets and collected more stories than we can count. Somewhere along the way, we found what matters most: each other.</p>
+      <p class="story-text">Croatia keeps calling us back, and this time we’re bringing everyone.</p>
+    </div>
+    <div class="story-photo" id="storyPhoto">
+      <div class="card beach" data-i="0"><img src="img/us-2.jpg" alt="Ewa and Jarek walking hand in hand on a beach at sunset" style="object-position: 50% 60%"></div>
+      <div class="card cake" data-i="1"><img src="img/us-cake.jpg" alt="Ewa and Jarek laughing, sharing a slice of chocolate cake"></div>
+      <div class="card wine" data-i="2"><img src="img/us-3.jpg" alt="Ewa and Jarek with a bottle of wine on a sunny street" style="object-position: 50% 30%"></div>
+    </div>
+  </section>
+
+  <!-- 4. Dinner & stay -->
+  <section class="details" id="dinner">
+    <div class="sec-head">
+      <div class="pills" data-fade><span class="pill">2</span><span class="pill">Places to know</span></div>
+      <h2 class="h2" data-fade style="--d:.1s">Dinner &amp; stay</h2>
+    </div>
+    <div class="grid">
+      <article class="card" data-fade>
+        <div class="ph tall"><img src="img/konoba-beach.jpg" alt="Konoba Estravaganca behind olive trees on a pebble beach, under the hill" loading="lazy" data-parallax style="object-position: 62% 50%"></div>
+        <div class="name-row">
+          <div class="card-title">Konoba Estravaganca</div>
+          <div class="pills"><span class="pill">Duba bay</span><span class="pill">Wedding &amp; dinner</span></div>
+        </div>
+        <p>An old fishing house among the pines, right on the beach in Duba bay. We say yes at [time], then sit down to fish from the open grill and mussels from Ston. [Transfers from Viganj]</p>
+        <a class="btn btn-ghost" href="#" onclick="return false">Directions ↗</a>
+      </article>
+      <article class="card" id="stay" data-fade style="--d:.12s">
+        <div class="ph wide"><img src="img/eol.jpg" alt="Eol Apartments, white houses on the water in Viganj" loading="lazy" data-parallax style="object-position: 72% 60%"></div>
+        <div class="name-row">
+          <div class="card-title">Eol Apartments</div>
+          <div class="pills"><span class="pill">Viganj</span><span class="pill">Where to stay</span></div>
+        </div>
+        <p>Our pick for the weekend. In Viganj, a short walk from the water and [X] minutes from Duba bay. Rooms are limited, so book early.</p>
+        <a class="btn btn-cream" href="#" onclick="return false">Book at Eol ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. RSVP -->
+  <section class="rsvp" id="reply">
+    <div class="rsvp-head">
+      <h2 class="h1" data-fade>Will you come?</h2>
+      <div class="pills" data-fade style="--d:.1s"><span class="pill">Reply by [RSVP date]</span></div>
+    </div>
+    <div class="reply">
+      <div class="reply-intro" data-fade>
+        <div class="who" id="replyWho"></div>
+        <p>tell us who is coming. You can change your answer any time until [RSVP date].</p>
+      </div>
+      <form class="form" id="form" data-fade style="--d:.1s" novalidate>
+        <div class="form-body">
+          <div id="guests"></div>
+          <div class="field"><label for="food">Food we should know about</label><input id="food" name="food" placeholder="Allergies, vegetarian, anything you can't eat"></div>
+          <div class="field"><label for="note">A note for us</label><input id="note" name="note" placeholder="Optional"></div>
+          <div class="actions">
+            <button class="btn btn-cream send" type="submit">Send reply ↗</button>
+            <span class="hint" id="hint">Nothing is final. You can come back and edit it.</span>
+          </div>
+        </div>
+        <div class="thanks">
+          <div class="big" id="thanksText"></div>
+          <button class="btn btn-ghost" type="button" id="edit">Edit our reply</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-links">
+    <span>Vidimo se na Pelješcu</span>
+    <nav><a href="#invitation">The invitation</a><a href="#dinner">Dinner</a><a href="#stay">Stay</a><a href="#reply">Reply</a></nav>
+    <span>See you on Pelješac</span>
+  </div>
+  <div class="wordmark"><span>Ewa &amp; Jarek</span></div>
+</footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const out = t => 1 - Math.pow(1 - t, 3);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Guests: ?to=Kasia,Michał ---------- */
+  const params = new URLSearchParams(location.search);
+  const guests = (params.get('to') || 'Ola,Michał').split(',').map(s => s.trim()).filter(Boolean);
+  const joined = guests.length === 1 ? guests[0]
+    : guests.slice(0, -1).join(', ') + ' and ' + guests[guests.length - 1];
+
+  /* ---------- Invitation words ---------- */
+  // Line breaks chosen so each line is shorter than the one above (casamomo's stepped shape)
+  const lines = [
+    "August 4th. We’re getting married. In Croatia.",
+    "No fuss, just love, laughter, good food",
+    "and our favourite people."
+  ];
+  const inviteText = $('#inviteText');
+  const wordsHTML = line => line.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+  inviteText.innerHTML =
+    `<span class="l">${wordsHTML('Dear ' + joined + ',')}</span>` +
+    `<span class="rest">${lines.map(l => `<span class="l">${wordsHTML(l)}</span>`).join(' ')}</span>`;
+  const words = [...inviteText.querySelectorAll('.w')];
+
+  /* ---------- RSVP ---------- */
+  $('#replyWho').textContent = joined + ',';
+  const guestsEl = $('#guests');
+  const answers = {};
+  guests.forEach((g, i) => {
+    const row = document.createElement('div');
+    row.className = 'guest';
+    row.innerHTML = `<div class="guest-name">${g}</div>
+      <div class="choice" role="group" aria-label="${g}">
+        <button type="button" class="btn btn-ghost" data-g="${i}" data-v="yes" aria-pressed="false">Coming</button>
+        <button type="button" class="btn btn-ghost" data-g="${i}" data-v="no" aria-pressed="false">Can't make it</button>
+      </div>`;
+    guestsEl.appendChild(row);
+  });
+  const storeKey = 'rsvp:' + guests.join(',');
+  const saved = JSON.parse(localStorage.getItem(storeKey) || 'null');
+  const setAnswer = (i, v) => {
+    answers[i] = v;
+    guestsEl.querySelectorAll(`[data-g="${i}"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  };
+  guestsEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-g]');
+    if (b) setAnswer(b.dataset.g, b.dataset.v);
+  });
+  const form = $('#form'), hint = $('#hint');
+  const showThanks = () => {
+    const yes = guests.filter((g, i) => answers[i] === 'yes');
+    const join = a => a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    $('#thanksText').textContent = yes.length === guests.length ? `Wonderful. See you in Viganj, ${joined}.`
+      : yes.length === 0 ? `We'll miss you. Thank you for letting us know.`
+      : `Thank you. We'll see ${join(yes)} in Viganj.`;
+    form.classList.add('sent');
+  };
+  if (saved) {
+    Object.entries(saved.answers || {}).forEach(([i, v]) => setAnswer(i, v));
+    $('#food').value = saved.food || ''; $('#note').value = saved.note || '';
+    showThanks();
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (guests.some((g, i) => !answers[i])) {
+      hint.textContent = 'Tell us about everyone first.'; hint.classList.add('warn'); return;
+    }
+    localStorage.setItem(storeKey, JSON.stringify({ answers, food: $('#food').value, note: $('#note').value }));
+    // TODO: send to a real inbox or sheet. Right now replies only stay in this browser.
+    showThanks();
+  });
+  $('#edit').addEventListener('click', () => {
+    form.classList.remove('sent');
+    hint.textContent = 'Nothing is final. You can come back and edit it.'; hint.classList.remove('warn');
+  });
+
+  /* ---------- Hero video (when the file exists) ---------- */
+  const video = $('.hero-video');
+  video.addEventListener('playing', () => video.classList.add('on'));
+  video.addEventListener('error', () => video.remove(), true);
+
+  /* ---------- Intro: casamomo's motion, reversed - the names meet, the sea opens behind them ----------
+     casamomo (from the screen recording): letters fade in one by one, rising and coming into focus;
+     the words slide apart, then move to opposite corners while a rounded video window grows from the
+     middle to full screen; the menu fades in; the tagline slides up line by line.
+     Here the same moves run the other way: corners -> middle line -> together -> window opens. */
+  const body = document.body, media = $('.hero-media'), hero = $('.hero');
+  const nameL = $('#nameL'), nameR = $('#nameR');
+  const splitLetters = el => { el.innerHTML = [...el.textContent].map(c => `<span class="ch">${c}</span>`).join(''); return [...el.children]; };
+  const lettersL = splitLetters(nameL), lettersR = splitLetters(nameR);
+  const ampCh = $('#amp .ch');   // the "&" appears only when the names meet
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  const finishIntro = () => {
+    [nameL, nameR, ampCh, ...lettersL, ...lettersR].forEach(el => el.style.cssText = '');
+    media.style.clipPath = media.style.opacity = '';
+    body.classList.remove('lock');
+    body.classList.add('intro-nav', 'intro-done');
+  };
+
+  const runIntro = () => {
+    window.scrollTo(0, 0);
+    const vw = hero.clientWidth, vh = hero.clientHeight;
+    const outQuart = t => 1 - Math.pow(1 - t, 4);
+    // Final layout: names together in the middle. Start: EWA top-left, JAREK bottom-right.
+    const rl = nameL.getBoundingClientRect(), rr = nameR.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(hero.querySelector('.hero-names')).paddingLeft) || 48;
+    const fs = parseFloat(getComputedStyle(nameL).fontSize);
+    const edge = Math.max(16, pad * 0.4);
+    const L = { x: pad - rl.left, y: edge - rl.top };
+    const R = { x: (vw - pad) - rr.right, y: (vh - edge - fs * 0.12) - rr.bottom };
+    const T = {
+      lettersL: .35, lettersR: .6,  // when each name's first letter starts
+      stagger: .065, letter: .8,    // per-letter delay and duration
+      toMiddle: [1.8, 2.6],         // out of the corners, onto the middle line
+      meet:     [2.65, 3.55],       // slide toward each other until they meet
+      amp:      3.2,                // the "&" rises into the gap as they arrive
+      open:     [3.25, 4.1],        // rounded window grows from the middle to full screen
+      light:    [3.25, 3.75],       // ...while the sea brightens from dark
+      nav:      3.85
+    };
+    const span = (s, [a, b]) => clamp((s - a) / (b - a));
+    const lift = fs * 0.35;
+    const start = performance.now();
+    let navShown = false;
+
+    const letterFrame = (s, letters, t0) => letters.forEach((el, j) => {
+      const e = out(clamp((s - t0 - j * T.stagger) / T.letter));
+      el.style.opacity = e;
+      el.style.transform = `translate3d(0, ${(1 - e) * lift}px, 0)`;
+      el.style.filter = e < 1 ? `blur(${(1 - e) * 8}px)` : 'none';
+    });
+
+    const frame = now => {
+      const s = (now - start) / 1000;
+      letterFrame(s, lettersL, T.lettersL);
+      letterFrame(s, lettersR, T.lettersR);
+      letterFrame(s, [ampCh], T.amp);
+
+      const kV = inOut(span(s, T.toMiddle)), kH = inOut(span(s, T.meet));
+      nameL.style.transform = `translate3d(${lerp(L.x, 0, kH)}px, ${lerp(L.y, 0, kV)}px, 0)`;
+      nameR.style.transform = `translate3d(${lerp(R.x, 0, kH)}px, ${lerp(R.y, 0, kV)}px, 0)`;
+
+      const k = outQuart(span(s, T.open));
+      const w = lerp(vw * .18, vw, k), h = lerp(vh * .2, vh, k);
+      const r = (1 - k) * .5 * Math.min(w, h);
+      media.style.opacity = out(span(s, T.light));
+      media.style.clipPath = `inset(${(vh - h) / 2}px ${(vw - w) / 2}px ${(vh - h) / 2}px ${(vw - w) / 2}px round ${r}px)`;
+
+      if (!navShown && s >= T.nav) { navShown = true; body.classList.add('intro-nav'); }
+      if (s < T.open[1]) requestAnimationFrame(frame);
+      else finishIntro();
+    };
+    requestAnimationFrame(frame);
+  };
+
+  /* ---------- Scroll-linked: words, photo reveal, parallax ---------- */
+  const invite = $('#invitation');
+  const storyPhoto = $('#storyPhoto'), storyCards = [...document.querySelectorAll('#storyPhoto .card')], storyWords = $('.story-words');
+  document.querySelectorAll('.story-text').forEach(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
+  const storyW = [...document.querySelectorAll('.story-text .w')];
+  const parallax = [...document.querySelectorAll('[data-parallax]')];
+  const nav = $('.nav');
+  let lastLit = -1, ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const vh = innerHeight;
+    nav.classList.toggle('scrolled', scrollY > vh * 0.6);
+
+    // Invitation: starts lighting when the section reaches mid-screen, done before it unpins
+    const ri = invite.getBoundingClientRect();
+    const p = clamp((vh * .5 - ri.top) / (ri.height - vh * .5));
+    const head = p * (words.length + 3);
+    const key = Math.round(head * 40);
+    if (key !== lastLit) {
+      lastLit = key;
+      words.forEach((el, i) => { el.style.opacity = .2 + .8 * clamp((head - i) / 3); });
+    }
+
+    // Story: words light up as you read, like the invitation
+    const rw = storyWords.getBoundingClientRect();
+    const sp = clamp((vh * .9 - rw.top) / (rw.height * .9 + vh * .3));
+    const sh = sp * (storyW.length + 3);
+    storyW.forEach((el, i) => { el.style.opacity = .2 + .8 * clamp((sh - i) / 3); });
+
+    // Our photo: rises as a smaller card with very round corners, then settles to full size
+    // (casamomo's "scroll radius" card), with a slow drift inside
+    const rs = storyPhoto.getBoundingClientRect();
+    if (rs.top < vh && rs.bottom > 0) {
+      storyCards.forEach((c, i) => {
+        const t = out(clamp((vh - rs.top - i * vh * .12) / (vh * .7)));   // one after another
+        c.style.opacity = clamp(t * 1.6);
+        c.style.transform = `translate3d(0, ${(1 - t) * 60}px, 0) scale(${lerp(.85, 1, t)})`;
+        c.style.borderRadius = `${lerp(90, 22, t)}px`;
+        const q = clamp((vh - rs.top) / (vh + rs.height));
+        c.querySelector('img').style.transform = `translate3d(0, ${lerp(-3 - i, 3 + i, q)}%, 0)`;
+      });
+    }
+
+    // Gentle parallax inside the photo cards
+    parallax.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const t = clamp((vh - r.top) / (vh + r.height));
+      img.style.transform = `translate3d(0, ${lerp(-5, 5, t)}%, 0)`;
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+
+  /* ---------- Fade up on enter ---------- */
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('[data-fade]').forEach(el => io.observe(el));
+
+  /* ---------- Footer wordmark: fill the page width, margin to margin ---------- */
+  const wmBox = $('.wordmark'), wm = $('.wordmark span');
+  // Measures the visible ink of the letters (not their boxes), so the E's left edge and the K's
+  // right edge sit exactly on the page margins.
+  const fitWordmark = () => {
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `400 100px Marcellus`;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '-1px';
+    const m = ctx.measureText(wm.textContent.toUpperCase());
+    const ink = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+    if (!ink) return;
+    const scale = wmBox.clientWidth / ink;
+    wmBox.style.fontSize = (100 * scale) + 'px';
+    wm.style.transform = `translateX(${m.actualBoundingBoxLeft * scale}px)`;
+  };
+  addEventListener('resize', fitWordmark);
+
+  /* ---------- Start ---------- */
+  const start = () => {
+    fitWordmark();
+    update();
+    if (reduced) {
+      words.forEach(el => el.style.opacity = 1);
+      storyCards.forEach(c => { c.style.transform = 'none'; c.style.opacity = 1; });
+      finishIntro();
+    } else {
+      runIntro();
+    }
+  };
+  // Wait for the fonts so the names are measured at their real width
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(start));
+})();
+</script>
+</body>
+</html>
